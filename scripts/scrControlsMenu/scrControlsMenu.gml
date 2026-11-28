@@ -1,3 +1,4 @@
+
 #macro CONTROLS_BOX_SPRITE   sTextBox
 #macro CONTROLS_BOX_BORDER   0
 #macro CONTROLS_TEXT_SCALE   1
@@ -11,7 +12,7 @@ function controls_ensure() {
 }
 
 function controls_font() {
-    return -1;
+    return global.Font;
 }
 
 function controls_list() {
@@ -83,6 +84,8 @@ function controls_draw_box(_spr, _x, _y, _w, _h) {
 }
 
 function controls_text(_x, _y, _str, _col, _s) {
+    draw_set_font(global.Font);
+
     draw_set_color(c_black);
     draw_text_transformed(_x + 1, _y + 1, _str, _s, _s, 0);
     draw_set_color(_col);
@@ -96,6 +99,7 @@ function controls_draw_gui() {
     var _gh = display_get_gui_height();
 
     draw_set_alpha(0.55);
+    draw_set_font(global.Font);
     draw_set_color(c_black);
     draw_rectangle(0, 0, _gw, _gh, false);
     draw_set_alpha(1);
@@ -151,5 +155,5 @@ function controls_draw_gui() {
     draw_set_alpha(1);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
-    draw_set_font(-1);
+    draw_set_font(global.Font);
 }

@@ -1,8 +1,23 @@
 function day_stage_init() {
     if (variable_global_exists("day_suffixes")) return;
+
     global.day_stages = ["NormalStage", "Day3", "Day4", "Day5_Construction", "Day6_Complete"];
+
     global.day_suffixes = ["", "_1", "_1_1", "_1_1_1", "_1_1_1_1"];
-    global.day_layer_bases = ["iBuildings", "iTrees", "Bridge", "tDecor", "tDirtGrass", "tLeftSideSoil", "tCliff2", "tCliff1", "tLand", "tBaseGround"];
+
+    global.day_layer_bases = [
+        "iBuildings",
+        "iTrees",
+        "Bridge",
+        "tDecor",
+        "tDirtGrass",
+        "tLeftSideSoil",
+        "tCliff2",
+        "tCliff1",
+        "tLand",
+        "tBaseGround"
+    ];
+
     global.kubo_hide_day = 3;
 }
 

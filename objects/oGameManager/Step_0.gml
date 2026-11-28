@@ -1,7 +1,7 @@
 save_apply_pending();
 controls_ensure();
 if (keyboard_check_pressed(vk_f10)) day_stage_report();
-show_debug_message("right key | instance " + string(id) + " | Day " + string(global.Day));
+
 if (keyboard_check_pressed(vk_right)) {
     global.Day++;
     if (global.Day > 6) global.Day = 1;
